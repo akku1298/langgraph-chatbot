@@ -2,6 +2,7 @@ import streamlit as st
 from backend import chatbot, retrieve_all_threads
 from langchain_core.messages import HumanMessage, AIMessage, ToolMessage
 import uuid
+import traceback
 
 
 def generate_thread_id():
@@ -111,13 +112,25 @@ if user_input:
                      if message_chunk.text:  # skips empty and signature-only chunks
                         yield message_chunk.text
 
-        ai_message = st.write_stream(ai_only_stream())
+        try:
+            ai_message = st.write_stream(ai_only_stream())
+        except Exception:
+            # Keep full details in the server logs, show a friendly message in the UI.
+            traceback.print_exc()
 
-        # Finalize only if a tool was actually used
-        if status_holder["box"] is not None:
-            status_holder["box"].update(
-                label="✅ Tool finished", state="complete", expanded=False
-            )
+            if status_holder["box"] is not None:
+                status_holder["box"].update(
+                    label="⚠️ Tool failed", state="error", expanded=False
+                )
+
+            st.error("The assistant hit a temporary error. Please try again.")
+            ai_message = "Sorry, I couldn't complete that request. Please try again."
+        else:
+            # Finalize only if a tool was actually used
+            if status_holder["box"] is not None:
+                status_holder["box"].update(
+                    label="✅ Tool finished", state="complete", expanded=False
+                )
 
     # Save assistant message
     st.session_state["message_history"].append(
