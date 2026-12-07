@@ -1,0 +1,72 @@
+# =========================
+# Secrets & environment
+# =========================
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# =========================
+# Python
+# =========================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
+
+# =========================
+# Virtual environments
+# =========================
+myenv/
+venv/
+.venv/
+env/
+ENV/
+
+# =========================
+# Local database & chat data
+# =========================
+chatbot.db
+chatbot.db-shm
+chatbot.db-wal
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+*.sqlite-shm
+*.sqlite-wal
+
+# =========================
+# IDE / editor settings
+# =========================
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# =========================
+# Testing, typing & caches
+# =========================
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.pyright/
+.ipynb_checkpoints/
+.coverage
+.coverage.*
+htmlcov/
+
+# =========================
+# Logs & OS files
+# =========================
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
